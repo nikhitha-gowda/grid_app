@@ -277,3 +277,32 @@ with comparison_tab:
 
 st.divider()
 st.caption("Educational demonstration · UCI Machine Learning Repository dataset 471")
+def new_data_form():
+    import joblib
+    import pandas as pd
+
+    st.header("Enter new data")
+    with st.form("new_data"):
+        c1, c2, c3 = st.columns(3)
+        row = {}
+        for i in range(1, 5):
+            row[f"tau{i}"] = c1.number_input(f"tau{i}", 0.5, 10.0, 5.0)
+        for i in range(2, 5):
+            row[f"p{i}"] = c2.number_input(f"p{i} (consumer, negative)", -2.0, -0.5, -1.25)
+        for i in range(1, 5):
+            row[f"g{i}"] = c3.number_input(f"g{i}", 0.05, 1.0, 0.5)
+        submitted = st.form_submit_button("Predict")
+
+    if submitted:
+        row["p1"] = -(row["p2"] + row["p3"] + row["p4"])
+        cols = [f"{c}{i}" for c in ["tau", "p", "g"] for i in range(1, 5)]
+        model = joblib.load("svc_grid_model.pkl")
+        pred = model.predict(pd.DataFrame([row])[cols])[0]
+        st.write(f"Calculated p1: {row['p1']:.2f}")
+        if pred in (1, "unstable"):
+            st.error("Unstable grid")
+        else:
+            st.success("Stable grid")
+
+
+new_data_form()
