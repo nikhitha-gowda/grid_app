@@ -41,6 +41,28 @@ function downloadCsv(rows, filename) {
   URL.revokeObjectURL(url);
 }
 
+async function readApiResponse(response, fallbackMessage) {
+  const body = await response.text();
+  let result;
+  try {
+    result = JSON.parse(body);
+  } catch {
+    if (!response.ok) {
+      throw new Error(body.trim() || `${fallbackMessage} (HTTP ${response.status}).`);
+    }
+    throw new Error(`The server returned an invalid response (HTTP ${response.status}).`);
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      typeof result?.detail === "string"
+        ? result.detail
+        : body || `${fallbackMessage} (HTTP ${response.status}).`,
+    );
+  }
+  return result;
+}
+
 export default function App() {
   const [values, setValues] = useState(initialValues);
   const [status, setStatus] = useState("waiting");
@@ -69,8 +91,7 @@ export default function App() {
           ),
         ),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "Prediction failed.");
+      const result = await readApiResponse(response, "Prediction failed.");
       setStatus(result.prediction);
       setMessage(
         result.prediction === "unstable"
@@ -97,8 +118,7 @@ export default function App() {
       const formData = new FormData();
       formData.append("file", file);
       const response = await fetch("/api/predict-csv", { method: "POST", body: formData });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || "CSV prediction failed.");
+      const result = await readApiResponse(response, "CSV prediction failed.");
       setCsvRows(result.predictions);
       setCsvMessage(`${result.row_count} rows predicted successfully.`);
     } catch (error) {

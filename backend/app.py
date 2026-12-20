@@ -13,7 +13,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-from .grid_data import load_grid_data, split_grid_data
+if __package__:
+    from .grid_data import load_grid_data, split_grid_data
+else:
+    from grid_data import load_grid_data, split_grid_data
 
 
 FEATURE_COLUMNS = [
