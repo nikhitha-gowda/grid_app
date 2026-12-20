@@ -1,6 +1,7 @@
-streamlit
 pandas
 scikit-learn==1.7.2
 joblib
 ucimlrepo
-altair
+fastapi
+uvicorn[standard]
+python-multipart

@@ -5,7 +5,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from grid_data import load_grid_data, split_grid_data
+from .grid_data import load_grid_data, split_grid_data
 
 X, y = load_grid_data()
 X_train, X_test, y_train, y_test = split_grid_data(X, y)

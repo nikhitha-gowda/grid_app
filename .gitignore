@@ -1,0 +1,14 @@
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.app:app --reload --port 8001python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.app:app --reload --port 8001.venv/
+api/
+.env
+.init
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+dataset/*
+!dataset/.gitkeep
+frontend/node_modules/
+frontend/dist/
