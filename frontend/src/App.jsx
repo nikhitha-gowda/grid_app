@@ -60,7 +60,7 @@ export default function App() {
     setBusy(true);
     setStatus("waiting");
     try {
-      const response = await fetch("/predict", {
+      const response = await fetch("/api/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
@@ -96,7 +96,7 @@ export default function App() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const response = await fetch("/predict-csv", { method: "POST", body: formData });
+      const response = await fetch("/api/predict-csv", { method: "POST", body: formData });
       const result = await response.json();
       if (!response.ok) throw new Error(result.detail || "CSV prediction failed.");
       setCsvRows(result.predictions);

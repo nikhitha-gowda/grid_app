@@ -1,14 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [nitro(), react()],
   server: {
-    proxy: {
-      "/predict": "http://127.0.0.1:8001",
-      "/predict-csv": "http://127.0.0.1:8001",
-      "/health": "http://127.0.0.1:8001",
-    },
+    host: "127.0.0.1",
+    port: 5173,
+    strictPort: true,
   },
   build: {
     rollupOptions: {

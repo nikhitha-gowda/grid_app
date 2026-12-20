@@ -1,7 +1,5 @@
-python -m pip install -r backend/requirements.txt
-python -m uvicorn backend.app:app --reload --port 8001python -m pip install -r backend/requirements.txt
-python -m uvicorn backend.app:app --reload --port 8001.venv/
-api/
+.venv/
+/api/
 .env
 .init
 __pycache__/
@@ -12,3 +10,6 @@ dataset/*
 !dataset/.gitkeep
 frontend/node_modules/
 frontend/dist/
+frontend/.output/
+.vercel/
+.vercel

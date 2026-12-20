@@ -30,15 +30,26 @@ py -m venv .venv
 python -m pip install -r backend/requirements.txt
 python -m backend.train
 npm.cmd --prefix frontend install
-npm.cmd --prefix frontend run build
+```
+
+Training creates `backend/svc_grid_model.pkl`. Dataset 471 is fetched from UCI when needed, so an internet connection is required for the initial fetch.
+
+Run the backend in one terminal:
+
+```powershell
 python -m uvicorn backend.app:app --reload --port 8001
 ```
 
-Training creates `backend/svc_grid_model.pkl`. Train the model before starting the API. Dataset 471 is fetched from UCI when needed, so an internet connection is required for the initial fetch.
+Run the frontend in a second terminal and open `http://127.0.0.1:5173/`:
 
-Open `http://127.0.0.1:8001/docs` for the interactive Swagger UI.
-Open `http://127.0.0.1:8001/` to use the 3D web interface. It supports manual input and CSV batch prediction.
+```powershell
+npm.cmd --prefix frontend run dev
+```
 
-For frontend development, run the API in one terminal and `npm.cmd --prefix frontend run dev` in another. Open `http://127.0.0.1:5173/`; the dev server proxies API requests to port 8001.
+## Vercel Services deployment
+
+The root `vercel.json` configures two Vercel Services: `frontend` and `backend`. The frontend receives public traffic and provides the React app plus `/api/predict` and `/api/predict-csv` Nitro routes. The FastAPI backend has no public rewrite and stays private. The frontend calls it through the `BACKEND_URL` service binding.
+
+Vercel Services are currently in Beta. Import the repository root as the Vercel project so it can read `vercel.json` and both service roots.
 
 The train/test split uses `test_size=0.2` and `random_state=42`. The model comparison uses the same split settings for all four classifiers.
